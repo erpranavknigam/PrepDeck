@@ -1,10 +1,12 @@
 # PREP DECK (An Interview Preparation Platform)
+
 ------------------------------------------------
 
 ## Functional Requirements
+
 ------------------------------------------------
 
-#### Student
+### Student
 
 1. General Features
     1. Register
@@ -93,7 +95,7 @@
     7. Topic-Wise Performance
     8. Review Answers
 
-#### Admin
+### Admin
 
 1. User Related
     1. Disable Users
@@ -112,8 +114,6 @@
 6. Manage Topics / Companies / Tags
 
 7. View User Reports
-
-
 
 ## Non-Functional Requirements
 
