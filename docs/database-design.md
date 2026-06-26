@@ -46,13 +46,51 @@
 
 |**Field Name**  | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**    |
 |----------------|---------------|---------------|-----------------------|-----------------|---------------|
-|RoleId          | int           | No            | Foreign Key (PK)      | Yes             |               |
-|PermissionId    | int           | No            | Foreign Key (PK)      | Yes             |               |
+|RoleId          | int           | No            | Foreign Key (PK)      | Yes             | Unique        |
+|PermissionId    | int           | No            | Foreign Key (PK)      | Yes             | Unique        |
 
 ## UserRoles
 
 |**Field Name**  | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**    |
 |----------------|---------------|---------------|-----------------------|-----------------|---------------|
+|UserId          | int           | No            | Foreign Key (PK)      | Yes             | Unique        |
+|RoleId          | int           | No            | Foreign Key (PK)      | Yes             | Unique        |
+
+## AuditLogs
+
+|**Field Name**  | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**    |
+|----------------|---------------|---------------|-----------------------|-----------------|---------------|
 |Id              | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1) |
-|UserId          | int           | No            | Foreign Key (PK)      | Yes             |               |
-|RoleId          | int           | No            | Foreign Key (PK)      | Yes             |               |
+|UserId          | Int           | No            | Foreign Key           | Yes             |               |
+|Action          | nvarchar(500) | No            |                       | Yes             |               |
+|Entity          | nvarchar(50)  | No            |                       | Yes             |               |
+|EntityId        | Int           | No            |                       | Yes             |               |
+|Timestamp       | Datetime      | No            |                       | Yes             |               |
+|IpAddress       | nvarchar(45)  | No            |                       | Yes             |               |
+
+## Topics
+
+|**Field Name**  | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**    |
+|----------------|---------------|---------------|-----------------------|-----------------|---------------|
+|Id              | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1) |
+|TopicName       | nvarchar(50)  | No            | Unique                | Yes             |               |
+|Description     | nvarchar(50)  | No            |                       | Yes             |               |
+|CreatedOn       | Datetime      | No            |                       | Yes             | Default- Today|
+|CreatedBy       | nvarchar(250) | No            |                       | Yes             |               |
+|CreatorIpAddress| nvarchar(45)  | No            |                       | Yes             |               |
+|UpdatedOn       | Datetime      | No            |                       | Yes             | Default- Today|
+|UpdatedBy       | nvarchar(250) | No            |                       | Yes             |               |
+|UpdatorIpAddress| nvarchar(45)  | No            |                       | Yes             |               |
+
+## Companies
+
+|**Field Name**  | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**    |
+|----------------|---------------|---------------|-----------------------|-----------------|---------------|
+|Id              | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1) |
+|CompanyName     | nvarchar(100) | No            | Unique                | Yes             |               |
+|CreatedOn       | Datetime      | No            |                       | Yes             | Default- Today|
+|CreatedBy       | nvarchar(250) | No            |                       | Yes             |               |
+|CreatorIpAddress| nvarchar(45)  | No            |                       | Yes             |               |
+|UpdatedOn       | Datetime      | No            |                       | Yes             | Default- Today|
+|UpdatedBy       | nvarchar(250) | No            |                       | Yes             |               |
+|UpdatorIpAddress| nvarchar(45)  | No            |                       | Yes             |               |
