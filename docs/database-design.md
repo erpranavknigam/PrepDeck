@@ -56,6 +56,17 @@
 |UserId          | int           | No            | Foreign Key (PK)      | Yes             | Unique        |
 |RoleId          | int           | No            | Foreign Key (PK)      | Yes             | Unique        |
 
+## UserPreferences
+
+|**Field Name**     | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|----------------- -|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id                 | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|UserId             | Int           | No            | Foreign Key           | Yes             |                   |
+|Theme              | Int           | No            |                       | Yes             | Default- 0        |
+|PreferredLanguage  | nvarchar(50)  | Yes           |                       | No              |                   |
+|EmailNotification  | Bool          | No            |                       | Yes             | Default- True     |
+|MobileNotification | Bool          | No            |                       | Yes             | Default- False    |
+
 ## AuditLogs
 
 |**Field Name**  | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**    |
@@ -204,7 +215,7 @@
 |HasPassed          | bit           | No            |                       | Yes             | Default- False|
 |HasSubmitted       | bit           | No            |                       | Yes             | Default- False|
 |SubmittedOn        | Datetime      | No            |                       | Yes             | Default- Today|
-|ExecutionTime      | BigInt        | No            |                       | Yes             | Default- Today|
+|ExecutionTimeInMs  | BigInt        | No            |                       | Yes             | Default- Today|
 |CreatedOn          | Datetime      | No            |                       | Yes             | Default- Today|
 |CreatedBy          | nvarchar(250) | No            |                       | Yes             |               |
 |CreatorIpAddress   | nvarchar(45)  | No            |                       | Yes             |               |
@@ -306,7 +317,7 @@
 |**Field Name**   | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
 |-----------------|---------------|---------------|-----------------------|-----------------|-------------------|
 |Id               | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
-|DailyChallangeId | Int           | No            | Foreign Key           | Yes             |                   |
+|DailyChallengeId | Int           | No            | Foreign Key           | Yes             |                   |
 |UserId           | Int           | No            | Foreign Key           | Yes             |                   |
 |CompletedOn      | Datetime      | No            |                       | Yes             | Default- Today    |
 |CreatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
@@ -344,13 +355,95 @@
 |UpdatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
 |UpdatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
 
-## UserPreferences
+## Quizzes
 
-|**Field Name**     | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
-|----------------- -|---------------|---------------|-----------------------|-----------------|-------------------|
-|Id                 | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
-|UserId             | Int           | No            | Foreign Key           | Yes             |                   |
-|Theme              | Int           | No            |                       | Yes             | Default- 0        |
-|PreferredLanguage  | nvarchar(50)  | Yes           |                       | No              |                   |
-|EmailNotification  | Bool          | No            |                       | Yes             | Default- True     |
-|MobileNotification | Bool          | No            |                       | Yes             | Default- False    |
+|**Field Name**   | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|-----------------|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id               | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|QuizName         | nvarchar(250) | No            | Unique                | Yes             |                   |
+|Description      | nvarchar(max) | No            |                       | Yes             |                   |
+|DurationInMinutes| Int           | No            |                       | Yes             |                   |
+|StartDate        | Datetime      | No            |                       | Yes             |                   |
+|EndDate          | Datetime      | No            |                       | Yes             |                   |
+|CreatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|CreatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|CreatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+|UpdatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|UpdatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|UpdatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+
+## QuizQuestions
+
+|**Field Name**   | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|-----------------|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id               | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|QuestionText     | nvarchar(max) | No            | Unique                | Yes             |                   |
+|Type             | Int           | No            |                       | Yes             | Default- MCQ(0)   |
+|CreatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|CreatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|CreatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+|UpdatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|UpdatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|UpdatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+
+## QuizQuestionMapping
+
+|**Field Name**   | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|-----------------|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id               | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|QuizId           | Int           | No            | Foreign Key           | Yes             |                   |
+|QuestionId       | Int           | No            | Foreign Key           | Yes             |                   |
+|CreatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|CreatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|CreatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+|UpdatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|UpdatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|UpdatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+
+## QuizQuestionOptions
+
+|**Field Name**   | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|-----------------|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id               | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|QuestionId       | Int           | No            | Foreign Key           | Yes             |                   |
+|OptionText       | nvarchar(500) | No            |                       | Yes             |                   |
+|IsCorrect        | bool          | No            |                       | Yes             |                   |
+|CreatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|CreatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|CreatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+|UpdatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|UpdatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|UpdatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+
+## QuizAttempts
+
+|**Field Name**   | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|-----------------|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id               | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|QuizId           | Int           | No            | Foreign Key           | Yes             |                   |
+|UserId           | Int           | No            | Foreign Key           | Yes             |                   |
+|StartedOn        | Datetime      | No            |                       | Yes             |                   |
+|CompletedOn      | Datetime      | No            |                       | Yes             |                   |
+|Score            | Float         | No            |                       | Yes             |                   |
+|Percentage       | Float         | No            |                       | Yes             |                   |
+|CreatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|CreatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|CreatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+|UpdatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|UpdatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|UpdatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+
+## QuizAttemptAnswers
+
+|**Field Name**   | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|-----------------|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id               | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|QuizAttemptId    | Int           | No            | Foreign Key           | Yes             |                   |
+|QuestionId       | Int           | No            | Foreign Key           | Yes             |                   |
+|SelectedOptionId | int           | No            | Foreign Key           | Yes             |                   |
+|CreatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|CreatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|CreatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
+|UpdatedOn        | Datetime      | No            |                       | Yes             | Default- Today    |
+|UpdatedBy        | nvarchar(250) | No            |                       | Yes             |                   |
+|UpdatorIpAddress | nvarchar(45)  | No            |                       | Yes             |                   |
