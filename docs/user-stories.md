@@ -896,19 +896,3 @@ Format follows standard Jira fields (Epic → Story → Acceptance Criteria in G
 
 **AC:**
 - Given I use the latest versions of Chrome, Firefox, Safari, and Edge, Then core flows (auth, question solving, quiz taking) function identically without visual breakage.
-
----
-
-# Jira CSV Import Reference
-
-If bulk-importing via Jira's CSV importer, map columns as follows:
-
-| CSV Column         | Source in this document      |
-| ------------------- | ----------------------------- |
-| Issue Type          | `Issue Type` field             |
-| Summary             | Bold **Summary** line (the "As a... I want... so that..." sentence) |
-| Description         | Acceptance Criteria (AC) block, plus Epic Link context |
-| Epic Name / Epic Link | Epic heading (e.g. `EPIC-04`) / `Epic Link` field |
-| Story Points          | `SP` field |
-| Priority              | `Priority` field |
-| Labels                | `Labels` field |
