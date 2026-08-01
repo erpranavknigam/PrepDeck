@@ -58,14 +58,16 @@
 
 ## UserPreferences
 
-|**Field Name**     | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
-|----------------- -|---------------|---------------|-----------------------|-----------------|-------------------|
-|Id                 | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
-|UserId             | Int           | No            | Foreign Key           | Yes             |                   |
-|Theme              | Int           | No            |                       | Yes             | Default- 0        |
-|PreferredLanguage  | nvarchar(50)  | Yes           |                       | No              |                   |
-|EmailNotification  | Bool          | No            |                       | Yes             | Default- True     |
-|MobileNotification | Bool          | No            |                       | Yes             | Default- False    |
+|**Field Name**       | **Datatype**  | **Is Null**   | **Constraint**        | **Is Required** | **Others**        |
+|---------------------|---------------|---------------|-----------------------|-----------------|-------------------|
+|Id                   | Int           | No            | Primary Key, Unique   | Yes             | Identity(1,1)     |
+|UserId               | Int           | No            | Foreign Key           | Yes             |                   |
+|Theme                | Int           | No            |                       | Yes             | Default- 0        |
+|PreferredLanguage    | nvarchar(50)  | Yes           |                       | No              |                   |
+|EmailNotification    | Bool          | No            |                       | Yes             | Default- True     |
+|MobileNotification   | Bool          | No            |                       | Yes             | Default- False    |
+|WhatsappNotification | Bool          | No            |                       | Yes             | Default- False    |
+|NotificationFrequency | Int           | No            |                       | Yes             | Default- Weekly   |
 
 ## AuditLogs
 
